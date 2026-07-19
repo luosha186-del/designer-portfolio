@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const projects = [
-  { index: "01", title: "潮汐 TIDE", type: "品牌策略 · 视觉识别", year: "2026", image: "/project-tide.png", color: "blue" },
-  { index: "02", title: "Morrow", type: "数字产品 · 交互体验", year: "2025", image: "/project-morrow.png", color: "pink" },
-  { index: "03", title: "竹里 ZHULI", type: "包装设计 · 艺术指导", year: "2025", image: "/project-zhuli.png", color: "green" },
+  { index: "01", title: "潮汐 TIDE", type: "品牌策略 · 视觉识别", year: "2026", image: "/project-tide.png", color: "blue", detail: "为城市青年旅宿建立从品牌定位、视觉识别到空间触点的一致体验。" },
+  { index: "02", title: "Morrow", type: "数字产品 · 交互体验", year: "2025", image: "/project-morrow.png", color: "pink", detail: "重新梳理创作者从灵感收集到交付的完整工作流，减少切换与信息负担。" },
+  { index: "03", title: "竹里 ZHULI", type: "包装设计 · 艺术指导", year: "2025", image: "/project-zhuli.png", color: "green", detail: "用当代材料与克制的东方语言，为新茶品牌建立温暖而鲜明的包装系统。" },
 ];
 
 function LocalTime() {
@@ -21,6 +21,7 @@ function LocalTime() {
 }
 
 export default function Home() {
+  const [openProject, setOpenProject] = useState<string | null>(null);
   return (
     <main id="top">
       <div className="page-frame">
@@ -47,9 +48,13 @@ export default function Home() {
         <header className="section-heading"><div><span>01 / WORKS</span><h2>选择一些<br /><em>值得记住的作品</em></h2></div><p>从品牌的第一句话，到产品里的每一次点击。以下项目展示了我如何把模糊的问题，变成具体而鲜明的体验。</p></header>
         <div className="project-grid">
           {projects.map((project) => (
-            <article className={`project-card ${project.color}`} key={project.title}>
-              <div className="project-image"><Image src={project.image} alt={`${project.title} 项目展示`} fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
+            <article className={`project-card ${project.color} ${openProject === project.title ? "is-open" : ""}`} key={project.title}>
+              <div className="project-image"><Image src={project.image} alt={`${project.title} 项目展示`} fill sizes="(max-width: 760px) 100vw, 50vw" /><span className="image-hint">探索项目</span></div>
               <div className="project-info"><span>{project.index}</span><div><h3>{project.title}</h3><p>{project.type}</p></div><span>{project.year}</span></div>
+              <button className="project-toggle" type="button" aria-expanded={openProject === project.title} onClick={() => setOpenProject(openProject === project.title ? null : project.title)}>
+                <span>{openProject === project.title ? "收起项目" : "了解更多"}</span><span aria-hidden="true">{openProject === project.title ? "−" : "+"}</span>
+              </button>
+              <div className="project-detail" aria-hidden={openProject !== project.title}><p>{project.detail}</p><a href="#contact">讨论类似项目</a></div>
             </article>
           ))}
         </div>
