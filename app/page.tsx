@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       <section className="about section-shell" id="about">
-        <div className="about-portrait"><Image src="/portrait-illustration.png" alt="林默的手绘人物肖像" fill sizes="(max-width: 760px) 100vw, 45vw" /></div>
+        <div className="about-portrait"><Image src="/portrait-illustration-v2.png" alt="林默的手绘人物肖像" fill sizes="(max-width: 760px) 100vw, 45vw" priority /></div>
         <div className="about-content">
           <span className="section-index">02 / ABOUT</span>
           <p className="hello">Hey,</p>
